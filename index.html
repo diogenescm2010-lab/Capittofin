@@ -1,0 +1,352 @@
+
+CapittoFin-Limpo-v5 (1).html
+100%
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapittoFin 90 Dias - Gestão Familiar v5</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section id="login-screen" class="auth-screen">
+    <div class="auth-layout">
+        <div class="auth-panel">
+            <p class="auth-brand">CapittoFin</p>
+            <div id="auth-content">
+                <h1 id="auth-title">Entrar</h1>
+                <p id="auth-description">Acesse seus dados financeiros.</p>
+                <form id="auth-form" class="auth-form">
+                    <label for="auth-email">E-mail</label>
+                    <input id="auth-email" name="email" type="email" autocomplete="email" required>
+                    <label for="auth-password">Senha</label>
+                    <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+                    <button id="auth-submit" class="auth-submit" type="submit">Entrar</button>
+                </form>
+                <button id="auth-mode-toggle" class="auth-mode-toggle" type="button">Criar uma conta</button>
+                <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+            </div>
+            <section id="trial-expired" class="trial-expired" hidden aria-labelledby="trial-expired-title">
+                <h1 id="trial-expired-title">Seu período gratuito terminou</h1>
+                <p>Seu acesso de 3 dias foi concluído. Continue organizando as finanças da sua casa com o CapittoFin.</p>
+                <p class="plan-price"><strong>R$ 19,90</strong><span> por mês</span></p>
+                <a id="subscription-checkout" class="auth-submit subscription-checkout" href="https://link.infinitepay.io/capittof" target="_blank" rel="noopener noreferrer" hidden>Assinar agora</a>
+                <p id="checkout-notice" class="checkout-notice">O plano mensal custa R$ 19,90. O checkout online ainda não foi configurado.</p>
+                <button id="expired-logout" class="auth-mode-toggle" type="button">Sair da conta</button>
+                <p id="trial-status" class="auth-status" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+        <aside class="login-banner" aria-labelledby="login-banner-title">
+            <p class="banner-eyebrow">Mais clareza. Menos aperto.</p>
+            <h2 id="login-banner-title">O dinheiro acaba e você ainda não sabe para onde foi?</h2>
+            <p>Chega de contas espalhadas, planilhas esquecidas e sustos no fim do mês. Registre entradas e gastos em poucos minutos, acompanhe as contas da família e veja quanto já conseguiu guardar — tudo em um só lugar.</p>
+            <p>Organize sua rotina financeira com mais clareza para decidir o que fazer, sem depender da memória ou de várias anotações.</p>
+            <ul>
+                <li>Veja o saldo e os gastos do mês rapidamente.</li>
+                <li>Organize contas fixas e despesas da família.</li>
+                <li>Acompanhe sua reserva e avance no seu ritmo.</li>
+            </ul>
+            <button id="start-trial-cta" class="banner-cta" type="button">Criar minha conta grátis</button>
+        </aside>
+    </div>
+</section>
+
+<div id="app-shell" hidden>
+<header>
+    <h1>CapittoFin 90 Dias</h1>
+    <div class="account-actions">
+        <span id="auth-user" class="account-email"></span>
+        <span id="sync-status" class="sync-status" role="status">Conectando...</span>
+        <button id="logout-btn" class="logout-btn" type="button">Sair</button>
+    </div>
+    <button type="button" id="open-help" class="help-btn" title="Como funciona o app">?</button>
+</header>
+<div id="trial-countdown" class="trial-countdown" hidden role="timer" aria-live="off">
+    <svg class="trial-clock-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+    </svg>
+    <span id="trial-countdown-label">Tempo restante do teste grátis:</span>
+    <strong id="trial-remaining"></strong>
+</div>
+
+<!-- Modal de Resumo / Ajuda -->
+<div id="help-modal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Como funciona o CapittoFin</h2>
+            <button type="button" id="close-help" class="close-modal">&times;</button>
+        </div>
+        
+        <div class="help-section">
+            <strong>1. Painel + Desempenho por Pessoa</strong>
+            Mostra o saldo do mês, quanto sai <b>À Vista</b> vs. <b>Cartão de Crédito</b>, quantos <b>Dias de Paz</b> sua reserva já garante e quanto cada membro da família está faturando no total e <b>por dia</b> (média diária nos dias do mês e média por dia lançado).
+        </div>
+
+        <div class="help-section">
+            <strong>2. Lançamentos + Regra dos 10% (Dízimo da Paz)</strong>
+            Escolha quem gerou a entrada ou fez o gasto (ex: você ou sua esposa).<br>
+            • Sempre que você salvar uma <b>Receita</b>, o app sugere guardar <b>10%</b> na hora para a sua Reserva de Paz com 1 toque.<br>
+            • <b>Cartão de Crédito:</b> Lance 1x no mês do vencimento da fatura ou marque "Continua nos próximos meses?" para parcelas.
+        </div>
+
+        <div class="help-section">
+            <strong>3. Contas Mapeadas (Tabela Editável)</strong>
+            Edite ou adicione suas contas fixas e parcelas já conhecidas. Depois de alterar, toque em <b>"Sincronizar Tabela no Painel"</b> para atualizar tudo sem duplicar.
+        </div>
+
+        <div class="help-section">
+            <strong>4. Reserva de Paz + Medalhas</strong>
+            Acompanhe seus níveis de conquista (de <i>Semente Plantada</i> até <i>Mestre da Paz Financeira</i>) e ajuste quanto já guardou e sua meta de 3 meses.
+        </div>
+
+        <button type="button" id="btn-ok-help" class="primary-btn" style="margin-top: 10px;">Entendi</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="tab-buttons">
+        <button type="button" class="tab-btn active" data-tab="dashboard">Painel</button>
+        <button type="button" class="tab-btn" data-tab="transactions">Lançamentos</button>
+        <button type="button" class="tab-btn" data-tab="fixed">Contas Mapeadas</button>
+        <button type="button" class="tab-btn" data-tab="reserva">Reserva de Paz</button>
+    </div>
+
+    <!-- Painel -->
+    <div id="dashboard" class="tab-content active">
+        <div class="filter-bar">
+            <label for="view-month" style="margin:0; white-space:nowrap;">Visualizar Mês:</label>
+            <select id="view-month">
+                <option value="12">Dezembro 2026 (31 dias)</option>
+                <option value="1">Janeiro 2027 (31 dias)</option>
+                <option value="2">Fevereiro 2027 (28 dias)</option>
+            </select>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3>Saldo Previsto no Mês</h3>
+                <div id="total-balance" class="value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+                <h3>Total em Supérfluos</h3>
+                <div id="total-superfluous" class="value danger">R$ 0,00</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Resumo do Mês Selecionado</h3>
+            <p>Receitas Totais da Família: <strong id="total-income">R$ 0,00</strong></p>
+            <p>Despesas Totais: <strong id="total-expenses">R$ 0,00</strong></p>
+            <p style="font-size: 0.88rem; color: #555; margin-top: 8px; border-top: 1px solid #eee; padding-top: 8px;">
+                ↳ À Vista (Pix/Dinheiro/Débito): <strong id="total-cash">R$ 0,00</strong> | 
+                Cartão de Crédito (Faturas): <strong id="total-credit" style="color: #e65100;">R$ 0,00</strong>
+            </p>
+            <div id="days-peace-dashboard" class="days-peace-pill">
+                🛡️ Sua Reserva de Paz garante <strong>0 dias</strong> de contas essenciais pagas.
+            </div>
+        </div>
+
+        <!-- Placar de Entradas por Membro da Família -->
+        <div class="card">
+            <h3>Desempenho de Ganhos por Pessoa (Mês e Média/Dia)</h3>
+            <p style="font-size: 0.85rem; color: #555; margin-top: 0;">Soma das entradas de cada membro dividida pelos dias do mês (e média por lançamento):</p>
+            <div id="family-stats-grid" class="member-cards-grid"></div>
+        </div>
+
+        <div class="card">
+            <h3>Alerta de Corte Inteligente</h3>
+            <div class="progress-container">
+                <div id="budget-progress" class="progress-bar"></div>
+            </div>
+            <p id="budget-text">Adicione seus lançamentos ou preencha suas contas mapeadas.</p>
+        </div>
+    </div>
+
+    <!-- Lançamentos -->
+    <div id="transactions" class="tab-content">
+        <!-- Banner de Incentivo: Dízimo da Paz -->
+        <div id="tithe-banner" class="tithe-banner">
+            <h3>🎯 Boa! Entrada registrada no bolso!</h3>
+            <p id="tithe-text">Você lançou R$ 0,00. Que tal separar <strong>10% (R$ 0,00)</strong> agora para a sua Reserva de Paz?</p>
+            <div class="tithe-actions">
+                <button type="button" id="btn-save-tithe" class="primary-btn">Guardar R$ 0,00 na Reserva</button>
+                <button type="button" id="btn-dismiss-tithe" class="secondary-btn">Agora não</button>
+            </div>
+        </div>
+
+        <h2>Novo Lançamento</h2>
+        <form id="transaction-form">
+            <div>
+                <label for="member-select">Quem (Membro da Família)</label>
+                <select id="member-select"></select>
+            </div>
+            <div>
+                <label for="desc">Descrição</label>
+                <input type="text" id="desc" required placeholder="Ex: Corridas 99/iFood, Salário, Mercado...">
+            </div>
+            <div>
+                <label for="type">Tipo</label>
+                <select id="type">
+                    <option value="income">Receita (Entrada)</option>
+                    <option value="essential" selected>Gasto Essencial</option>
+                    <option value="superfluous">Supérfluo (Corte Inteligente)</option>
+                </select>
+            </div>
+            <div id="payment-method-group">
+                <label for="payment-method">Forma de Pagamento</label>
+                <select id="payment-method">
+                    <option value="cash" selected>Pix / Dinheiro / Débito / Boleto</option>
+                    <option value="credit">Cartão de Crédito (Fatura)</option>
+                </select>
+            </div>
+            <div>
+                <label for="start-month">Mês de Vencimento / Entrada</label>
+                <select id="start-month">
+                    <option value="12">Dezembro 2026</option>
+                    <option value="1">Janeiro 2027</option>
+                    <option value="2">Fevereiro 2027</option>
+                </select>
+            </div>
+            <div>
+                <label for="amount">Valor (R$)</label>
+                <input type="number" step="0.01" id="amount" required placeholder="0.00">
+            </div>
+            <div>
+                <label for="recurrence">Continua nos próximos meses? (Parcelado / Fixo)</label>
+                <select id="recurrence">
+                    <option value="one-time">Não (Apenas este mês)</option>
+                    <option value="recurring">Sim (Repetir nos meses seguintes)</option>
+                </select>
+            </div>
+            
+            <div id="recurring-options" class="recurring-controls">
+                <label>Marque os meses seguintes e ajuste o valor se necessário:</label>
+                
+                <div id="row-jan" class="month-row">
+                    <input type="checkbox" id="repeat-jan" checked>
+                    <label for="repeat-jan" style="margin:0; flex:1;">Janeiro 2027:</label>
+                    <input type="number" step="0.01" id="amount-jan" placeholder="Valor Jan">
+                </div>
+
+                <div id="row-feb" class="month-row">
+                    <input type="checkbox" id="repeat-feb" checked>
+                    <label for="repeat-feb" style="margin:0; flex:1;">Fevereiro 2027:</label>
+                    <input type="number" step="0.01" id="amount-feb" placeholder="Valor Fev">
+                </div>
+            </div>
+
+            <button type="submit" class="primary-btn" style="margin-top:8px;">Salvar Lançamento</button>
+        </form>
+
+        <!-- Gerenciar Pessoas da Família -->
+        <div class="card" style="margin-top: 22px; background: #fafafa;">
+            <h3 style="margin-top:0; font-size: 1rem;">Pessoas da Família (Editar Nomes)</h3>
+            <p style="font-size: 0.85rem; color: #555; margin-bottom: 8px;">Adicione ou remova os nomes de quem ganha ou gasta na casa:</p>
+            <div style="display:flex; gap:8px;">
+                <input type="text" id="new-member-name" placeholder="Nome (ex: Esposa, Filho...)">
+                <button type="button" id="btn-add-member" class="secondary-btn" style="width:auto; white-space:nowrap;">+ Adicionar</button>
+            </div>
+            <div id="member-tags-list" class="member-tags"></div>
+        </div>
+
+        <h2 style="margin-top:25px;">Lançamentos do Mês Selecionado</h2>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quem</th>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Pagamento</th>
+                        <th>Valor</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Contas Mapeadas (EDITÁVEL) -->
+    <div id="fixed" class="tab-content">
+        <h2>Compromissos Mapeados (Editável)</h2>
+        <p style="font-size: 0.9rem; color: #555;">Cadastre ou edite suas contas fixas, aluguel, faturas ou parcelas abaixo. Tudo fica salvo automaticamente no seu aparelho.</p>
+        
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Compromisso</th>
+                        <th>Dez/26 (R$)</th>
+                        <th>Jan/27 (R$)</th>
+                        <th>Fev/27 (R$)</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="mapped-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="action-row">
+            <button type="button" id="btn-add-mapped" class="secondary-btn">+ Adicionar Nova Linha</button>
+            <button type="button" id="btn-import" class="import-btn" style="margin-bottom:0;">Sincronizar Tabela no Painel</button>
+        </div>
+        <p style="font-size: 0.8rem; color: #666; margin-top: 8px;">* Ao clicar em "Sincronizar Tabela no Painel", os valores desta tabela são enviados para o Painel (sem duplicar e sem apagar seus lançamentos avulsos).</p>
+
+        <div class="card" style="margin-top:18px; background:#fffaf0; border-color:#f2c14e;">
+            <h3 style="margin-top:0;">Backup dos dados</h3>
+            <p style="font-size:0.88rem; color:#555;">As atualizações do Netlify não apagam os dados salvos neste aparelho. Mesmo assim, faça um backup antes de trocar de aparelho, navegador ou limpar os dados do navegador.</p>
+            <div class="action-row">
+                <button type="button" id="btn-export-data" class="primary-btn">Baixar Backup</button>
+                <button type="button" id="btn-import-data" class="secondary-btn">Restaurar Backup</button>
+                <input type="file" id="backup-file-input" accept="application/json,.json" style="display:none;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Reserva de Paz (GAMIFICADA E EDITÁVEL) -->
+    <div id="reserva" class="tab-content">
+        <h2>Reserva de Paz & Conquistas</h2>
+        <p>Cada entrada que você poupa compra mais dias de tranquilidade para sua família.</p>
+
+        <div class="medal-box">
+            <div id="medal-icon" class="medal-icon">🌱</div>
+            <div>
+                <strong id="medal-title" style="font-size: 1.05rem; color: #795548;">Nível 1: Semente Plantada</strong>
+                <p id="medal-desc" style="margin: 4px 0 0 0; font-size: 0.88rem; color: #444;">Continue guardando 10% de cada entrada para ativar seu escudo financeiro!</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Progresso da Meta (3 Meses Blindados)</h3>
+            <div class="progress-container">
+                <div id="reserva-progress" class="progress-bar" style="width: 0%;"></div>
+            </div>
+            <p>Guardado: <strong id="reserva-saved-display">R$ 0,00</strong> / Meta: <strong id="reserva-goal-display">R$ 0,00</strong> (<span id="reserva-pct-display">0%</span>)</p>
+            <div id="days-peace-reserva" class="days-peace-pill">
+                🛡️ Equivalente a <strong>0 dias</strong> de contas essenciais cobertas.
+            </div>
+            
+            <div class="reserva-inputs">
+                <div>
+                    <label for="input-reserva-saved">Total Guardado (R$)</label>
+                    <input type="number" step="0.01" id="input-reserva-saved" placeholder="0,00">
+                </div>
+                <div>
+                    <label for="input-reserva-goal">Sua Meta (R$)</label>
+                    <input type="number" step="0.01" id="input-reserva-goal" placeholder="Ex: 5000,00">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
+Exibindo CapittoFin-Limpo-v5 (1).html…
