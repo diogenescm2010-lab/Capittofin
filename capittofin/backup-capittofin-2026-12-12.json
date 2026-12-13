@@ -1,0 +1,423 @@
+{
+  "app": "CapittoFin 90 Dias",
+  "formatVersion": 1,
+  "exportedAt": "2026-12-12T05:03:50.906Z",
+  "transactions": [
+    {
+      "id": 1796694894501,
+      "month": 12,
+      "member": "Casa",
+      "description": "Caixa Habitação",
+      "type": "essential",
+      "method": "cash",
+      "amount": 1202,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894502,
+      "month": 1,
+      "member": "Casa",
+      "description": "Caixa Habitação",
+      "type": "essential",
+      "method": "cash",
+      "amount": 1202,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894503,
+      "month": 2,
+      "member": "Casa",
+      "description": "Caixa Habitação",
+      "type": "essential",
+      "method": "cash",
+      "amount": 1202,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894504,
+      "month": 12,
+      "member": "Casa",
+      "description": "Aluguel",
+      "type": "essential",
+      "method": "cash",
+      "amount": 1150,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894505,
+      "month": 1,
+      "member": "Casa",
+      "description": "Aluguel",
+      "type": "essential",
+      "method": "cash",
+      "amount": 1150,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894506,
+      "month": 2,
+      "member": "Casa",
+      "description": "Aluguel",
+      "type": "essential",
+      "method": "cash",
+      "amount": 1150,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894509,
+      "month": 1,
+      "member": "Casa",
+      "description": "InfinitePay",
+      "type": "essential",
+      "method": "credit",
+      "amount": 54.81,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894510,
+      "month": 12,
+      "member": "Casa",
+      "description": "Shopee SPayLater",
+      "type": "essential",
+      "method": "credit",
+      "amount": 130.03,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894511,
+      "month": 1,
+      "member": "Casa",
+      "description": "Shopee SPayLater",
+      "type": "essential",
+      "method": "credit",
+      "amount": 117.81,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894512,
+      "month": 2,
+      "member": "Casa",
+      "description": "Shopee SPayLater",
+      "type": "essential",
+      "method": "credit",
+      "amount": 31,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894513,
+      "month": 12,
+      "member": "Casa",
+      "description": "Nubank Fatura",
+      "type": "essential",
+      "method": "credit",
+      "amount": 75.54,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894514,
+      "month": 12,
+      "member": "Casa",
+      "description": "Claro Internet",
+      "type": "essential",
+      "method": "cash",
+      "amount": 53.24,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894515,
+      "month": 1,
+      "member": "Casa",
+      "description": "Claro Internet",
+      "type": "essential",
+      "method": "cash",
+      "amount": 53.24,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894516,
+      "month": 2,
+      "member": "Casa",
+      "description": "Claro Internet",
+      "type": "essential",
+      "method": "cash",
+      "amount": 53.24,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894517,
+      "month": 12,
+      "member": "Casa",
+      "description": "Ambiental Limpeza",
+      "type": "essential",
+      "method": "cash",
+      "amount": 50,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894518,
+      "month": 1,
+      "member": "Casa",
+      "description": "Ambiental Limpeza",
+      "type": "essential",
+      "method": "cash",
+      "amount": 25,
+      "isMapped": true
+    },
+    {
+      "id": 1796694894519,
+      "month": 12,
+      "member": "Casa",
+      "description": "Boleto Vencido",
+      "type": "essential",
+      "method": "cash",
+      "amount": 22.14,
+      "isMapped": true
+    },
+    {
+      "id": 1796696283592,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Aluguel ativo ",
+      "type": "income",
+      "method": "cash",
+      "amount": 2300,
+      "isMapped": false
+    },
+    {
+      "id": 1796696283593,
+      "month": 1,
+      "member": "Diogenes",
+      "description": "Aluguel ativo ",
+      "type": "income",
+      "method": "cash",
+      "amount": 2400,
+      "isMapped": false
+    },
+    {
+      "id": 1796696283594,
+      "month": 2,
+      "member": "Diogenes",
+      "description": "Aluguel ativo ",
+      "type": "income",
+      "method": "cash",
+      "amount": 2400,
+      "isMapped": false
+    },
+    {
+      "id": 1796697770393,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Moto",
+      "type": "income",
+      "method": "cash",
+      "amount": 250,
+      "isMapped": false
+    },
+    {
+      "id": 1796858302642,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Moto particular ",
+      "type": "income",
+      "method": "cash",
+      "amount": 139,
+      "isMapped": false
+    },
+    {
+      "id": 1796859612019,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Ifood ",
+      "type": "income",
+      "method": "cash",
+      "amount": 126,
+      "isMapped": false
+    },
+    {
+      "id": 1796859694718,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Gasolina ",
+      "type": "essential",
+      "method": "cash",
+      "amount": 30,
+      "isMapped": false
+    },
+    {
+      "id": 1796859725471,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Moto troca pnel e câmera 80",
+      "type": "essential",
+      "method": "cash",
+      "amount": 80,
+      "isMapped": false
+    },
+    {
+      "id": 1796859760486,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Exame e óculos ",
+      "type": "essential",
+      "method": "cash",
+      "amount": 840,
+      "isMapped": false
+    },
+    {
+      "id": 1796860381459,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Fone de ouvido ",
+      "type": "superfluous",
+      "method": "cash",
+      "amount": 59,
+      "isMapped": false
+    },
+    {
+      "id": 1796912755383,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "Camera ",
+      "type": "essential",
+      "method": "cash",
+      "amount": 40,
+      "isMapped": false
+    },
+    {
+      "id": 1797026288733,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "10- particular ",
+      "type": "income",
+      "method": "cash",
+      "amount": 70,
+      "isMapped": false
+    },
+    {
+      "id": 1797026316451,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "10-ifood ",
+      "type": "income",
+      "method": "cash",
+      "amount": 59,
+      "isMapped": false
+    },
+    {
+      "id": 1797026371962,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "10-mercado e cerveja ",
+      "type": "essential",
+      "method": "cash",
+      "amount": 94,
+      "isMapped": false
+    },
+    {
+      "id": 1797026444444,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "10- gasolina ",
+      "type": "essential",
+      "method": "cash",
+      "amount": 27,
+      "isMapped": false
+    },
+    {
+      "id": 1797026483346,
+      "month": 12,
+      "member": "Idalia",
+      "description": "10-acerto implavel ",
+      "type": "income",
+      "method": "cash",
+      "amount": 1800,
+      "isMapped": false
+    },
+    {
+      "id": 1797027061867,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "11-particular ",
+      "type": "income",
+      "method": "cash",
+      "amount": 100,
+      "isMapped": false
+    },
+    {
+      "id": 1797027100104,
+      "month": 12,
+      "member": "Diogenes",
+      "description": "11- cerveja e coca ",
+      "type": "essential",
+      "method": "cash",
+      "amount": 40,
+      "isMapped": false
+    }
+  ],
+  "mappedAccounts": [
+    {
+      "id": 1796694743211,
+      "name": "Caixa Habitação",
+      "dec": 1202,
+      "jan": 1202,
+      "feb": 1202
+    },
+    {
+      "id": 1796694743212,
+      "name": "Aluguel",
+      "dec": 1150,
+      "jan": 1150,
+      "feb": 1150
+    },
+    {
+      "id": 1796694743214,
+      "name": "InfinitePay",
+      "dec": 227.31,
+      "jan": 54.81,
+      "feb": 0
+    },
+    {
+      "id": 1796694743215,
+      "name": "Shopee SPayLater",
+      "dec": 130.03,
+      "jan": 117.81,
+      "feb": 31
+    },
+    {
+      "id": 1796694743216,
+      "name": "Nubank Fatura",
+      "dec": 75.54,
+      "jan": 0,
+      "feb": 0
+    },
+    {
+      "id": 1796694743217,
+      "name": "Claro Internet",
+      "dec": 53.24,
+      "jan": 53.24,
+      "feb": 53.24
+    },
+    {
+      "id": 1796694743218,
+      "name": "Ambiental Limpeza",
+      "dec": 50,
+      "jan": 25,
+      "feb": 0
+    },
+    {
+      "id": 1796694743219,
+      "name": "Boleto Vencido",
+      "dec": 22.14,
+      "jan": 0,
+      "feb": 0
+    }
+  ],
+  "reservaData": {
+    "saved": 960.9,
+    "goal": 0
+  },
+  "familyMembers": [
+    "Diogenes",
+    "Idalia"
+  ]
+}
