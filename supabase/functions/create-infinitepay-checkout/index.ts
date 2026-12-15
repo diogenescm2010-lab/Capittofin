@@ -22,7 +22,8 @@ Deno.serve(async (request) => {
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ??
+    Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const infinitePayApiKey = Deno.env.get("INFINITEPAY_API_KEY");
   const configuredAppBaseUrl = Deno.env.get("APP_BASE_URL")?.replace(/\/+$/, "");
@@ -39,9 +40,20 @@ Deno.serve(async (request) => {
     appBaseUrl = "";
   }
 
-  if (!supabaseUrl || !anonKey || !serviceRoleKey || !infinitePayApiKey || !appBaseUrl) {
-    console.error("Missing required checkout environment configuration.");
-    return respond({ error: "O checkout ainda não está configurado no servidor." }, 500);
+  const missingConfiguration = [
+    !supabaseUrl && "SUPABASE_URL",
+    !anonKey && "SUPABASE_ANON_KEY or SUPABASE_PUBLISHABLE_KEY",
+    !serviceRoleKey && "SUPABASE_SERVICE_ROLE_KEY",
+    !infinitePayApiKey && "INFINITEPAY_API_KEY",
+    !appBaseUrl && "APP_BASE_URL or a valid HTTPS Origin",
+  ].filter(Boolean);
+
+  if (missingConfiguration.length > 0) {
+    console.error(
+      "Missing required checkout environment configuration:",
+      missingConfiguration.join(", "),
+    );
+    return respond({ error: "O checkout ainda não está configurado no servidor." }, 503);
   }
 
   const authorization = request.headers.get("Authorization");

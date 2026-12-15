@@ -309,7 +309,11 @@ document.addEventListener('DOMContentLoaded', async function() {
                     const response = error.context;
                     if (response && typeof response.json === 'function') {
                         const body = await response.json();
-                        details = typeof body?.error === 'string' ? body.error : '';
+                        details = typeof body?.error === 'string'
+                            ? body.error
+                            : typeof body?.message === 'string'
+                                ? body.message
+                                : '';
                     }
                 } catch (parseError) {
                     console.error('Não foi possível ler o erro do checkout:', parseError);
