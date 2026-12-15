@@ -4,7 +4,11 @@ let supabaseClient = null;
 let supabaseTableAvailable = true;
 const TRIAL_DURATION_MS = 60 * 1000;
 const TRIAL_TEST_DURATION_MS = 60 * 1000;
-const PAYMENT_CHECKOUT_URL = 'https://invoice.infinitepay.io/plans/capittofin/uxJc1xZjNr';
+
+function hasActiveSubscription(access, now = Date.now()) {
+    return access?.subscription_status === 'active' &&
+        (!access.current_period_end || Date.parse(access.current_period_end) > now);
+}
 
 function parseTrialStart(createdAt) {
     const registrationTime = createdAt instanceof Date
@@ -36,8 +40,7 @@ function getTrialSettings(user, access) {
             createdAt: access?.trial_started_at || user.created_at,
             durationMs: TRIAL_DURATION_MS,
             isSimulation: false,
-            hasActiveSubscription: access?.subscription_status === 'active' &&
-                (!access.current_period_end || Date.parse(access.current_period_end) > Date.now())
+            hasActiveSubscription: hasActiveSubscription(access)
         };
     }
 
@@ -51,7 +54,7 @@ function getTrialSettings(user, access) {
         createdAt: new Date(startedAt).toISOString(),
         durationMs: TRIAL_TEST_DURATION_MS,
         isSimulation: true,
-        hasActiveSubscription: false
+        hasActiveSubscription: hasActiveSubscription(access)
     };
 }
 
@@ -106,11 +109,33 @@ document.addEventListener('DOMContentLoaded', async function() {
         authContent.hidden = true;
         expiredTrialPanel.hidden = false;
         trialStatus.textContent = 'Seu acesso gratuito de 1 minuto terminou. Para continuar usando o app, assine o plano mensal.';
-        if (PAYMENT_CHECKOUT_URL) {
-            checkoutLink.href = PAYMENT_CHECKOUT_URL;
-            checkoutLink.hidden = false;
-            checkoutNotice.hidden = true;
+        checkoutLink.hidden = false;
+        checkoutNotice.hidden = true;
+    }
+
+    async function waitForPaymentActivation(user) {
+        showAuthStatus('Pagamento recebido. Aguardando a confirmação da InfinitePay...');
+
+        for (let attempt = 0; attempt < 15; attempt += 1) {
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            const { data, error } = await supabaseClient
+                .from('capittofin_access')
+                .select('trial_started_at, subscription_status, current_period_end')
+                .eq('user_id', user.id)
+                .maybeSingle();
+
+            if (error) {
+                throw new Error('Não foi possível verificar a confirmação do pagamento.');
+            }
+            if (hasActiveSubscription(data)) {
+                const returnUrl = new URL(window.location.href);
+                returnUrl.searchParams.delete('payment');
+                window.history.replaceState({}, document.title, returnUrl);
+                return data;
+            }
         }
+
+        return null;
     }
 
     async function expireTrialDuringSession() {
@@ -190,12 +215,25 @@ document.addEventListener('DOMContentLoaded', async function() {
             access = accessData;
         }
 
+        const paymentReturn = new URLSearchParams(window.location.search).get('payment') === 'return';
+        if (!accessError && paymentReturn && !hasActiveSubscription(access)) {
+            try {
+                access = await waitForPaymentActivation(user);
+            } catch (error) {
+                showAuthStatus(error.message || 'Não foi possível confirmar o pagamento.', true);
+                return;
+            }
+        }
+
         let trialSettings;
         try {
             trialSettings = getTrialSettings(user, access);
             if (!trialSettings.hasActiveSubscription &&
                 isTrialExpired(trialSettings.createdAt, Date.now(), trialSettings.durationMs)) {
                 showExpiredTrial();
+                if (paymentReturn) {
+                    trialStatus.textContent = 'Ainda não recebemos a confirmação do pagamento. Aguarde alguns instantes e atualize esta página.';
+                }
                 return;
             }
         } catch (error) {
@@ -255,6 +293,33 @@ document.addEventListener('DOMContentLoaded', async function() {
         authForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     document.getElementById('expired-logout').addEventListener('click', signOutExpiredUser);
+
+    checkoutLink.addEventListener('click', async function() {
+        if (!supabaseClient || this.disabled) return;
+
+        this.disabled = true;
+        this.textContent = 'Preparando pagamento...';
+        trialStatus.textContent = 'Aguarde enquanto preparamos o checkout seguro.';
+
+        try {
+            const { data, error } = await supabaseClient.functions.invoke('create-infinitepay-checkout');
+            if (error) throw error;
+            if (typeof data?.checkoutUrl !== 'string') {
+                throw new Error('O checkout não retornou um link válido. Tente novamente.');
+            }
+
+            const checkoutUrl = new URL(data.checkoutUrl);
+            if (checkoutUrl.protocol !== 'https:') {
+                throw new Error('O link de pagamento recebido não é seguro.');
+            }
+            window.location.assign(checkoutUrl.toString());
+        } catch (error) {
+            console.error('Falha ao criar checkout InfinitePay:', error);
+            trialStatus.textContent = error.message || 'Não foi possível iniciar o pagamento. Tente novamente.';
+            this.disabled = false;
+            this.textContent = 'Assinar agora';
+        }
+    });
 
     authForm.addEventListener('submit', async function(event) {
         event.preventDefault();

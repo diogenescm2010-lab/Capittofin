@@ -1,0 +1,4 @@
+project_id = "kfubvsqbqpfmkyzpoovu"
+
+[functions.infinitepay-webhook]
+verify_jwt = false

@@ -90,3 +90,94 @@ create policy "Users manage their own CapittoFin data"
         (select auth.uid()) = user_id
         and public.has_capittofin_access(user_id)
     );
+
+create table if not exists public.capittofin_payment_orders (
+    order_nsu text primary key,
+    user_id uuid not null references auth.users (id) on delete cascade,
+    amount_cents integer not null check (amount_cents > 0),
+    checkout_url text,
+    status text not null default 'pending'
+        check (status in ('pending', 'paid', 'failed', 'refunded')),
+    transaction_nsu text unique,
+    invoice_slug text,
+    capture_method text,
+    valid_until timestamptz not null,
+    paid_at timestamptz,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now()
+);
+
+create index if not exists capittofin_payment_orders_user_status_idx
+    on public.capittofin_payment_orders (user_id, status, created_at desc);
+
+alter table public.capittofin_payment_orders enable row level security;
+revoke all on public.capittofin_payment_orders from anon, public, authenticated;
+grant all on public.capittofin_payment_orders to service_role;
+
+create or replace function public.apply_capittofin_payment(
+    p_order_nsu text,
+    p_amount_cents integer,
+    p_transaction_nsu text,
+    p_invoice_slug text,
+    p_capture_method text
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+    v_user_id uuid;
+    v_expected_amount integer;
+    v_status text;
+begin
+    select user_id, amount_cents, status
+    into v_user_id, v_expected_amount, v_status
+    from public.capittofin_payment_orders
+    where order_nsu = p_order_nsu
+    for update;
+
+    if not found then
+        return false;
+    end if;
+
+    if v_expected_amount is distinct from p_amount_cents then
+        return false;
+    end if;
+
+    if v_status = 'paid' then
+        return true;
+    end if;
+
+    if v_status <> 'pending' then
+        return false;
+    end if;
+
+    update public.capittofin_payment_orders
+    set status = 'paid',
+        transaction_nsu = p_transaction_nsu,
+        invoice_slug = p_invoice_slug,
+        capture_method = p_capture_method,
+        paid_at = now(),
+        updated_at = now()
+    where order_nsu = p_order_nsu;
+
+    update public.capittofin_access
+    set subscription_status = 'active',
+        current_period_end = greatest(coalesce(current_period_end, now()), now())
+            + interval '1 month',
+        updated_at = now()
+    where user_id = v_user_id;
+
+    if not found then
+        raise exception 'CapittoFin access row not found for payment order';
+    end if;
+
+    return true;
+end;
+$$;
+
+revoke all on function public.apply_capittofin_payment(text, integer, text, text, text)
+    from public, anon, authenticated;
+grant execute on function public.apply_capittofin_payment(text, integer, text, text, text)
+    to service_role;
