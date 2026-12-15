@@ -66,7 +66,7 @@ as $$
               and (current_period_end is null or current_period_end > now())
               or (
                   subscription_status <> 'active'
-                  and trial_started_at + interval '5 minutes' > now()
+                  and trial_started_at + interval '1 minute' > now()
               )
           )
     );

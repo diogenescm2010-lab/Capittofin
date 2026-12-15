@@ -2,8 +2,8 @@ const SUPABASE_URL = 'https://kfubvsqbqpfmkyzpoovu.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_BMBhwK8Utoa4eUiseUEMqg_j-9zK-i2';
 let supabaseClient = null;
 let supabaseTableAvailable = true;
-const TRIAL_DURATION_MS = 3 * 24 * 60 * 60 * 1000;
-const TRIAL_TEST_DURATION_MS = 5 * 60 * 1000;
+const TRIAL_DURATION_MS = 60 * 1000;
+const TRIAL_TEST_DURATION_MS = 60 * 1000;
 const PAYMENT_CHECKOUT_URL = 'https://link.infinitepay.io/capittofin/VC1D-Cra4G1WVUV-19,90';
 
 function parseTrialStart(createdAt) {
@@ -31,7 +31,7 @@ function getTrialSettings(user, access) {
     const testEmail = (query.get('trialTestEmail') || '').trim().toLowerCase();
     const matchesTestEmail = testEmail && testEmail === (user.email || '').trim().toLowerCase();
 
-    if (query.get('trialTest') !== '5m' || !matchesTestEmail) {
+    if (query.get('trialTest') !== '1m' || !matchesTestEmail) {
         return {
             createdAt: access?.trial_started_at || user.created_at,
             durationMs: TRIAL_DURATION_MS,
@@ -41,7 +41,7 @@ function getTrialSettings(user, access) {
         };
     }
 
-    const storageKey = `capittofin_trial_test_started_${user.id}`;
+    const storageKey = `capittofin_trial_test_started_1m_${user.id}`;
     let startedAt = Number(window.sessionStorage.getItem(storageKey));
     if (!Number.isFinite(startedAt) || startedAt <= 0) {
         startedAt = Date.now();
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         trialCountdown.hidden = true;
         authContent.hidden = true;
         expiredTrialPanel.hidden = false;
-        trialStatus.textContent = 'Seu acesso gratuito de 3 dias terminou. Para continuar usando o app, assine o plano mensal.';
+        trialStatus.textContent = 'Seu acesso gratuito de 1 minuto terminou. Para continuar usando o app, assine o plano mensal.';
         if (PAYMENT_CHECKOUT_URL) {
             checkoutLink.href = PAYMENT_CHECKOUT_URL;
             checkoutLink.hidden = false;
@@ -235,7 +235,9 @@ document.addEventListener('DOMContentLoaded', async function() {
         loginScreen.hidden = true;
         appShell.hidden = false;
         initializeApp(user, data ? data.data : null);
-        startTrialCountdown(trialSettings);
+        if (!trialSettings.hasActiveSubscription) {
+            startTrialCountdown(trialSettings);
+        }
     }
 
     authModeToggle.addEventListener('click', function() {
