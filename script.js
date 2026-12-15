@@ -4,7 +4,7 @@ let supabaseClient = null;
 let supabaseTableAvailable = true;
 const TRIAL_DURATION_MS = 60 * 1000;
 const TRIAL_TEST_DURATION_MS = 60 * 1000;
-const PAYMENT_CHECKOUT_URL = 'https://link.infinitepay.io/capittofin/VC1D-Cra4G1WVUV-19,90';
+const PAYMENT_CHECKOUT_URL = 'https://invoice.infinitepay.io/plans/capittofin/uxJc1xZjNr';
 
 function parseTrialStart(createdAt) {
     const registrationTime = createdAt instanceof Date
