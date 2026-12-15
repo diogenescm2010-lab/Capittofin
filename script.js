@@ -303,7 +303,19 @@ document.addEventListener('DOMContentLoaded', async function() {
 
         try {
             const { data, error } = await supabaseClient.functions.invoke('create-infinitepay-checkout');
-            if (error) throw error;
+            if (error) {
+                let details = '';
+                try {
+                    const response = error.context;
+                    if (response && typeof response.json === 'function') {
+                        const body = await response.json();
+                        details = typeof body?.error === 'string' ? body.error : '';
+                    }
+                } catch (parseError) {
+                    console.error('Não foi possível ler o erro do checkout:', parseError);
+                }
+                throw new Error(details || error.message || 'Não foi possível iniciar o pagamento.');
+            }
             if (typeof data?.checkoutUrl !== 'string') {
                 throw new Error('O checkout não retornou um link válido. Tente novamente.');
             }

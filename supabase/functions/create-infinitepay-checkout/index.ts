@@ -25,7 +25,20 @@ Deno.serve(async (request) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const infinitePayApiKey = Deno.env.get("INFINITEPAY_API_KEY");
-  const appBaseUrl = Deno.env.get("APP_BASE_URL")?.replace(/\/+$/, "");
+  const configuredAppBaseUrl = Deno.env.get("APP_BASE_URL")?.replace(/\/+$/, "");
+  const requestOrigin = request.headers.get("Origin")?.replace(/\/+$/, "");
+  let appBaseUrl = configuredAppBaseUrl || requestOrigin || "";
+  try {
+    const parsedAppUrl = new URL(appBaseUrl);
+    if (parsedAppUrl.protocol !== "https:" || parsedAppUrl.username || parsedAppUrl.password) {
+      appBaseUrl = "";
+    } else {
+      appBaseUrl = parsedAppUrl.origin;
+    }
+  } catch {
+    appBaseUrl = "";
+  }
+
   if (!supabaseUrl || !anonKey || !serviceRoleKey || !infinitePayApiKey || !appBaseUrl) {
     console.error("Missing required checkout environment configuration.");
     return respond({ error: "O checkout ainda não está configurado no servidor." }, 500);
@@ -165,7 +178,11 @@ Deno.serve(async (request) => {
   }
   const providerData = receivedProviderData as Record<string, unknown>;
 
-  const checkoutUrl = typeof providerData.url === "string" ? providerData.url : "";
+  const checkoutUrl = typeof providerData.url === "string"
+    ? providerData.url
+    : typeof providerData.checkout_url === "string"
+      ? providerData.checkout_url
+      : "";
   let isSecureCheckout = false;
   try {
     const parsedUrl = new URL(checkoutUrl);
@@ -176,7 +193,16 @@ Deno.serve(async (request) => {
   }
 
   if (!providerResponse.ok || !isSecureCheckout) {
-    console.error("InfinitePay did not create a valid checkout. HTTP status:", providerResponse.status);
+    const providerError = typeof providerData.error === "string"
+      ? providerData.error
+      : typeof providerData.message === "string"
+        ? providerData.message
+        : "Unknown provider error";
+    console.error(
+      "InfinitePay did not create a valid checkout. HTTP status:",
+      providerResponse.status,
+      providerError,
+    );
     const { error: updateError } = await adminClient
       .from("capittofin_payment_orders")
       .update({ status: "failed", updated_at: new Date().toISOString() })

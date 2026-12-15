@@ -14,8 +14,9 @@ before activating one month of access. The customer must pay again each month.
 3. Store these Edge Function secrets in Supabase; never put the InfinitePay API
    key in browser code or commit it:
    - `INFINITEPAY_API_KEY`: the API key created in InfinitePay.
-   - `APP_BASE_URL`: the public CapittoFin URL, for example
-     `https://capittofin.netlify.app`.
+   - `APP_BASE_URL` (optional): the public CapittoFin URL, for example
+     `https://capittofin.netlify.app`. When omitted, the function uses the
+     HTTPS origin from the browser request.
 4. From the repository root, link the Supabase project and deploy both
    functions:
 
